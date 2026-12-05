@@ -436,13 +436,6 @@ dialog p:not(.eyebrow) {
 .confirm-button span {
   font-size: 22px;
 }
-.cancel-button {
-  width: 100%;
-  padding: 15px 0 0;
-  background: none;
-  color: #b4c1a9;
-  font-size: 11px;
-}
 .routine-page .portrait-card {
   min-height: 570px;
 }
@@ -607,34 +600,6 @@ dialog p:not(.eyebrow) {
   margin-top: 0;
 }
 
-/* Scoped iOS instruction only: existing page styles remain unchanged. */
-.ios-browser-arrow {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  right: 16px;
-  width: 82px;
-  height: 82px;
-  color: var(--accent);
-  pointer-events: none;
-}
-.ios-browser-help .ios-copy-status {
-  font-size: 11px;
-  margin: 12px 0 0;
-}
-.ios-browser-help .ios-copy-status:empty {
-  display: none;
-}
-.ios-browser-help .ios-manual-link {
-  width: 100%;
-  margin-top: 14px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 12px;
-}
-
 /* Main landing copy centered over the portrait. */
 .bio-page:not(.routine-page) .hero-copy {
   text-align: center;
@@ -642,4 +607,82 @@ dialog p:not(.eyebrow) {
 .bio-page:not(.routine-page) .intro {
   max-width: 300px;
   margin-inline: auto;
+}
+
+/* Non-modal iOS fallback: hidden until both external opening attempts fail. */
+.ios-browser-help[hidden] {
+  display: none;
+}
+.ios-browser-help {
+  position: fixed;
+  z-index: 1000;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  max-width: 456px;
+  margin-inline: auto;
+  padding: 15px 44px 13px 15px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #d3e6bc55;
+  border-radius: 15px;
+  background: #172016f2;
+  color: var(--ink);
+  box-shadow: 0 8px 35px #0005;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ios-browser-help > p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.ios-browser-help #browser-copy {
+  padding: 10px 11px;
+  min-height: 38px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #24311b;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ios-browser-help #browser-help-close {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  width: 27px;
+  height: 27px;
+  background: transparent;
+  font-size: 22px;
+  color: #bdcbb2;
+}
+.ios-banner-arrow {
+  position: absolute;
+  top: 3px;
+  right: 11px;
+  color: var(--accent);
+  width: 20px;
+  height: 20px;
+}
+.ios-browser-help .ios-copy-status {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  color: var(--muted);
+}
+.ios-browser-help .ios-copy-status:empty {
+  display: none;
+}
+.ios-browser-help .ios-manual-link {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
 }

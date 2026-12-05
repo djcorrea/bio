@@ -26,8 +26,8 @@
     <title>Melissa Mello · Meu cantinho</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/melissa.jpg" as="image" />
-    <link rel="stylesheet" href="/assets/styles.css?v=private-space-1" />
-    <script type="module" src="/assets/app.js?v=external-browser-1"></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=direct-browser-2" />
+    <script type="module" src="/assets/app.js?v=direct-browser-2"></script>
   </head>
   <body>
     <main class="bio-page">
@@ -127,40 +127,11 @@
       </footer>
       <noscript
         ><p class="noscript-note">
-          Ative o JavaScript para usar os botões e a confirmação de idade.
-          Nenhum redirecionamento acontece automaticamente.
+          Ative o JavaScript para usar o botão de acesso. Nenhum
+          redirecionamento acontece automaticamente.
         </p></noscript
       >
     </main>
-    <dialog
-      id="age-gate"
-      aria-labelledby="gate-title"
-      aria-describedby="gate-description"
-    >
-      <div class="dialog-top">
-        <span class="dialog-symbol" aria-hidden="true">18+</span
-        ><button
-          class="close-button"
-          type="button"
-          data-close-dialog
-          aria-label="Fechar confirmação"
-        >
-          ×
-        </button>
-      </div>
-      <p class="eyebrow">ANTES DE CONTINUAR</p>
-      <h2 id="gate-title">Só mais um instante.</h2>
-      <p id="gate-description">
-        O próximo espaço oferece entretenimento para adultos. Continue apenas se
-        você tiver 18 anos ou mais e desejar acessar essa experiência.
-      </p>
-      <button id="confirm-age" class="confirm-button" type="button">
-        Confirmo que tenho 18 anos ou mais e desejo prosseguir
-        <span aria-hidden="true">→</span></button
-      ><button class="cancel-button" type="button" data-close-dialog>
-        Agora não, voltar
-      </button>
-    </dialog>
     <dialog id="privacy-dialog" aria-labelledby="privacy-title">
       <div class="dialog-top">
         <span class="dialog-symbol" aria-hidden="true">m.</span
@@ -176,8 +147,8 @@
       <h2 id="privacy-title">Sua visita, com privacidade.</h2>
       <p>
         Esta página não utiliza pixels de publicidade, cookies de análise ou
-        fontes de terceiros. As interações usadas para liberar os botões ficam
-        só na memória desta página e não são enviadas ao servidor.
+        fontes de terceiros. A validação do clique e o preparo do destino
+        acontecem apenas nesta página, sem enviar esses dados ao servidor.
       </p>
       <p>
         Ao abrir outro site, passam a valer as condições e a política de
@@ -189,53 +160,35 @@
         Entendi
       </button>
     </dialog>
-    <!-- Only shown if an iOS in-app browser remains visible after 400 ms. -->
-    <dialog
+    <!-- Small non-modal instruction, shown only if the iOS handoff is blocked. -->
+    <aside
       id="ios-browser-help"
       class="ios-browser-help"
-      aria-labelledby="browser-help-title"
-      aria-describedby="browser-help-description"
+      hidden
+      aria-label="Abrir no navegador"
     >
       <svg
-        class="ios-browser-arrow"
-        viewBox="0 0 100 100"
+        class="ios-banner-arrow"
+        viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
       >
         <path
-          d="M12 87C18 44 61 76 83 16M58 19l26-5 6 27"
+          d="M5 19 19 5M6 5h13v13"
           stroke="currentColor"
-          stroke-width="3"
+          stroke-width="1.7"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
       </svg>
-      <div class="dialog-top">
-        <span class="dialog-symbol" aria-hidden="true"
-          ><svg viewBox="0 0 24 24" fill="none">
-            <path
-              d="M6 18 18 6M6 6h12v12"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg></span
-        ><button
-          class="close-button"
-          type="button"
-          data-close-dialog
-          aria-label="Fechar instruções do navegador"
-        >
-          ×
-        </button>
-      </div>
-      <h2 id="browser-help-title">Continue no navegador.</h2>
-      <p id="browser-help-description">
-        Toque nos 3 pontinhos (•••) acima e selecione “Abrir no navegador” para
-        continuar.
-      </p>
-      <button id="browser-copy" class="confirm-button" type="button">
-        Copiar link
+      <p>Toque nos 3 pontinhos (•••) → <strong>Abrir no navegador</strong>.</p>
+      <button id="browser-copy" type="button">Copiar link</button>
+      <button
+        id="browser-help-close"
+        type="button"
+        aria-label="Fechar orientação"
+      >
+        ×
       </button>
       <p
         id="browser-copy-status"
@@ -254,9 +207,6 @@
         autocapitalize="off"
         spellcheck="false"
       />
-      <button class="cancel-button" type="button" data-close-dialog>
-        Voltar
-      </button>
-    </dialog>
+    </aside>
   </body>
 </html>

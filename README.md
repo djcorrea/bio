@@ -49,17 +49,16 @@ Este pacote não altera DNS nem publica automaticamente em um domínio que você
 
 ## Fluxo e acessibilidade
 
-1. Não há links externos de destino em tags `a`, atributos `href` ou redirects automáticos no carregamento. Os CTAs são botões.
-2. Interações confiáveis de mouse, toque, rolagem e teclado são registradas apenas em memória.
-3. O primeiro clique é validado. Sinais inválidos levam a `/rotina/`, sem mensagem de erro.
-4. Um clique válido abre um diálogo nativo, com foco contido, suporte a Escape e cancelamento. Ele explica que o próximo espaço é destinado a adultos.
-5. Só a confirmação confiável permite decodificar o destino HTTPS e chamar `location.assign`. A declaração de idade **não é uma verificação documental de idade**.
-6. O retorno pelo navegador não reutiliza uma confirmação anterior. Teclado tem foco visível; o site respeita movimento reduzido.
-7. Sem JavaScript, a apresentação continua visível, sem liberar destinos ou redirecionar.
+1. O único CTA abre o destino em um clique validado. Não existe confirmação de idade nesta página; o destino é responsável por seu próprio fluxo.
+2. Não há link externo de destino no HTML estático nem navegação no carregamento. `DEST_B64` recebe o valor Base64 de `CONFIG.destinations.main` e só é decodificado no clique.
+3. Cliques sintéticos e ambientes com `webdriver` seguem para `/rotina/`. A validação do CTA usa somente o clique confiável e a ausência do sinal webdriver.
+4. O navegador comum navega diretamente. WebViews Android recebem Intent para Chrome. WebViews iOS recebem uma tentativa de Safari e, se ainda visíveis, uma tentativa alternativa antes do banner discreto aos 500 ms.
+5. O banner não bloqueia a tela, pode ser fechado e contém cópia do link, com seleção manual se o Clipboard for negado. Timers e dados temporários são limpos quando a página é ocultada ou abandonada.
+6. Teclado, foco visível e movimento reduzido continuam suportados. Sem JavaScript a apresentação permanece visível sem redirecionar.
 
 ## Limites da mitigação
 
-As verificações de `webdriver`, `isTrusted`, interação prévia e dimensões são heurísticas. Um bot pode falsificar sinais, ler o JavaScript ou observar o destino. Um navegador legítimo ou recurso de acessibilidade também pode ser classificado incorretamente. Não há garantia de bloquear bots, impedir scraping, esconder o destino ou obter aprovação em uma rede social. Use conteúdo e destinos compatíveis com as regras do canal.
+As verificações de `webdriver` e `isTrusted` são heurísticas. Um bot pode falsificar sinais, ler o JavaScript ou observar o destino. Um navegador legítimo ou recurso de acessibilidade também pode ser classificado incorretamente. Não há garantia de bloquear bots, impedir scraping, esconder o destino ou obter aprovação em uma rede social. Use conteúdo e destinos compatíveis com as regras do canal.
 
 No servidor Node, `BOT_FILTER=true` (padrão) encaminha os User-Agents pedidos para `/rotina/` somente na entrada. Essa página é uma apresentação estática da mesma criadora, sem CTAs externos. O filtro de servidor é opcional (`BOT_FILTER=false`). Em hospedagem apenas estática, o filtro por header não existe sem uma função/regra no provedor; as verificações no clique continuam funcionando. Bots podem trocar o User-Agent. Os assets públicos continuam públicos.
 
@@ -67,7 +66,7 @@ No servidor Node, `BOT_FILTER=true` (padrão) encaminha os User-Agents pedidos p
 
 ## Arquivos
 
-- `public/index.html`: interface e confirmação.
+- `public/index.html`: interface e banner iOS.
 - `public/assets/config.js`: textos e destinos Base64.
 - `public/assets/security.js`: funções pequenas de validação.
 - `public/assets/app.js`: interação e fluxo de confirmação.
@@ -81,16 +80,14 @@ No servidor Node, `BOT_FILTER=true` (padrão) encaminha os User-Agents pedidos p
 Execute `npm test`. Testes automatizados de navegador devem verificar o caminho bloqueado com a automação real e testar o caminho humano com um ambiente simulado **apenas no teste**. Não existe flag pública de bypass na aplicação.
 
 
-## Abertura em navegador externo (integração adicionada)
+## Abertura em navegador externo em um clique
 
-O layout e o fluxo de idade permanecem iguais. O clique de confirmação, ainda dentro de um gesto confiável, decodifica `DEST_B64` (lido de `CONFIG.destinations.main`) e chama o módulo `external-browser.js`:
+O card mantém seus textos, foto, cores e layout. Não há HTML, CSS ou JavaScript de confirmação de idade. O CTA chama o handoff sincronamente dentro do gesto do usuário, sem `await` antes da navegação.
 
-- Android em Instagram/Facebook/TikTok: tenta `intent://` para o pacote `com.android.chrome`, com `S.browser_fallback_url` HTTPS codificado. Se a atribuição ao esquema lançar erro, navega ao destino HTTPS.
-- iPhone/iPad em WebView: tenta `x-safari-https://`. Após 400 ms, se a página continuar visível, abre instruções e um botão “Copiar link”. Ao sair da página ou deixá-la oculta, o timer é cancelado. A cópia só indica sucesso depois de `clipboard.writeText` resolver; se a permissão for negada, o link fica selecionado para cópia manual.
-- Chrome/Safari/outros navegadores comuns: usa `location.assign` normalmente.
+- Android em Instagram/Facebook/TikTok: `intent://` com `scheme=https`, pacote `com.android.chrome` e `S.browser_fallback_url` HTTPS codificado.
+- iPhone/iPad em WebView: tenta `x-safari-https://` imediatamente e `com-apple-mobilesafari-tab://` como alternativa aos 250 ms (ou imediatamente se a primeira atribuição lançar erro). Se a página seguir visível aos 500 ms, aparece somente um banner no topo: “••• → Abrir no navegador”, com “Copiar link”.
+- Navegadores comuns: `location.assign` imediatamente.
 
-O JavaScript verifica `event.isTrusted` e `navigator.webdriver` antes de abrir ou copiar. Não há decodificação do destino no carregamento. Não existe API web que garanta abrir o navegador padrão de todo celular. O pacote Android solicita especificamente o Chrome, mesmo que outro navegador seja o padrão. O esquema `x-safari-https` é uma tentativa solicitada, sem garantia universal ou contrato público da Apple; a instrução manual é parte essencial do fluxo. O nome e a posição do menu podem variar entre versões dos aplicativos.
+Não existe API web capaz de garantir a troca para o navegador padrão. O Intent solicita especificamente Chrome; os esquemas iOS são tentativas, podem ser ignorados e não possuem garantia universal de suporte. O salto alternativo após timer também pode perder a autorização de gesto do usuário. O banner manual é o fallback quando o aplicativo restringe a saída. Testes automatizados validam a lógica e simulam esquemas; o lançamento real exige teste em aparelhos.
 
-O filtro do servidor continua bloqueando crawlers conhecidos como `Bytespider`, mas o identificador `TikTok` isolado agora é permitido: ele também é utilizado pelo navegador real do aplicativo e bloquearia a nova integração antes do clique.
-
-Para substituir em uma hospedagem estática, publique novamente `dist/`. Foram atualizados `assets/app.js` e adicionados `assets/external-browser.js`, o diálogo de instruções em `index.html` e regras CSS limitadas a esse diálogo. Em hospedagem Node, atualize também `server.mjs`. Fontes oficiais sobre limitações e esquemas: [Android Intents no Chrome](https://developer.chrome.com/docs/android/intents) e [referência de esquemas da Apple](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/).
+O filtro do servidor permite o navegador real do TikTok e bloqueia crawlers como Bytespider. Para publicar, envie `dist/` à hospedagem estática ou use o servidor Node na raiz. Fontes oficiais: [Android Intents no Chrome](https://developer.chrome.com/docs/android/intents) e [referência de esquemas Apple](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/).

@@ -1,17 +1,9 @@
 // Heurísticas locais, não uma prova de humanidade. Nenhum fingerprint é enviado.
-export function isHumanActivation(event, environment, interacted) {
-  return (
-    event?.isTrusted === true &&
-    environment.webdriver !== true &&
-    interacted === true &&
-    Number.isFinite(environment.outerWidth) &&
-    environment.outerWidth > 0 &&
-    Number.isFinite(environment.innerWidth) &&
-    environment.innerWidth >= 200
-  );
+export function isHumanActivation(event, environment) {
+  return event?.isTrusted === true && environment.webdriver !== true;
 }
 
-// Executada somente depois da segunda confirmação validada, nunca no carregamento.
+// Executada somente dentro do clique validado no CTA, nunca no carregamento.
 export function decodeDestination(encoded) {
   if (
     typeof encoded !== "string" ||

@@ -10,7 +10,6 @@ const human = { isTrusted: true };
 class Element {
   constructor() {
     this.listeners = new Map();
-    this.open = false;
     this.textContent = "";
     this.value = "";
     this.hidden = true;
@@ -20,13 +19,6 @@ class Element {
   }
   async emit(name, event) {
     return this.listeners.get(name)?.(event);
-  }
-  showModal() {
-    this.open = true;
-  }
-  close() {
-    this.open = false;
-    this.emit("close");
   }
   focus() {
     this.focused = true;
@@ -39,13 +31,15 @@ class Element {
   }
 }
 function fixture(ua, { clipboardFail = false, schemeFail = false } = {}) {
-  const modal = new Element(),
+  const banner = new Element(),
     button = new Element(),
+    close = new Element(),
     status = new Element(),
     manual = new Element();
   const elements = {
-    "#ios-browser-help": modal,
+    "#ios-browser-help": banner,
     "#browser-copy": button,
+    "#browser-help-close": close,
     "#browser-copy-status": status,
     "#browser-link-manual": manual,
   };
@@ -74,8 +68,8 @@ function fixture(ua, { clipboardFail = false, schemeFail = false } = {}) {
       this.listeners[k] = v;
     },
     setTimeout(fn, ms) {
-      assert.equal(ms, 400);
-      timers.set(++next, fn);
+      assert.ok([250, 500].includes(ms));
+      timers.set(++next, { fn, ms });
       return next;
     },
     clearTimeout(id) {
@@ -107,19 +101,21 @@ function fixture(ua, { clipboardFail = false, schemeFail = false } = {}) {
     calls,
     copied,
     timers,
-    modal,
+    banner,
     button,
     status,
     manual,
-    tick() {
-      for (const [id, fn] of timers) {
-        timers.delete(id);
-        fn();
-      }
+    close,
+    tick(ms) {
+      for (const [id, timer] of [...timers])
+        if (timer.ms <= ms) {
+          timers.delete(id);
+          timer.fn();
+        }
     },
   };
 }
-test("all configured WebViews receive an Android Chrome Intent and encoded HTTPS fallback", () => {
+test("Android WebViews use a Chrome Intent with encoded HTTPS fallback", () => {
   for (const token of [
     "Instagram",
     "FBAN",
@@ -139,7 +135,7 @@ test("all configured WebViews receive an Android Chrome Intent and encoded HTTPS
     );
   }
 });
-test("regular browsers stay on normal navigation, including Android Chrome and iOS Safari", () => {
+test("regular browsers navigate directly; iOS WebViews have both Safari schemes", () => {
   for (const ua of [
     "Mozilla Android Chrome/132",
     "Mozilla iPhone Version/18 Safari",
@@ -149,10 +145,9 @@ test("regular browsers stay on normal navigation, including Android Chrome and i
       kind: "browser",
       url: destination,
     });
-  assert.equal(
-    browserHandoffPlan(destination, "Mozilla iPhone Instagram").url,
-    "x-safari-https://example.com/melissa?utm_source=instagram&campaign=bio",
-  );
+  const ios = browserHandoffPlan(destination, "Mozilla iPhone Instagram");
+  assert.ok(ios.url.startsWith("x-safari-https://"));
+  assert.ok(ios.fallbackUrl.startsWith("com-apple-mobilesafari-tab://"));
   assert.equal(
     browserHandoffPlan(destination, "Mozilla Macintosh Instagram", 5).kind,
     "ios",
@@ -161,7 +156,7 @@ test("regular browsers stay on normal navigation, including Android Chrome and i
     browserHandoffPlan("javascript:alert(1)", "Android Instagram"),
   );
 });
-test("controller preserves synchronous gesture navigation and rejects untrusted/automated clicks", () => {
+test("direct gesture navigation, invalid click rejection and Android fallback", () => {
   let f = fixture("Android Instagram");
   f.controller.open(destination, human);
   assert.equal(f.calls[0][0], "href");
@@ -181,38 +176,43 @@ test("controller preserves synchronous gesture navigation and rejects untrusted/
   f.controller.open(destination, human);
   assert.deepEqual(f.calls[1], ["assign", destination]);
 });
-test("iOS instructions appear at 400 ms and copy reports real success", async () => {
+test("iOS tries Safari immediately, alternate scheme at 250 ms, small banner at 500 ms", async () => {
   const f = fixture("iPhone Instagram");
   f.controller.open(destination, human);
-  assert.equal(f.modal.open, false);
-  assert.equal(f.timers.size, 1);
+  assert.equal(f.banner.hidden, true);
+  assert.equal(f.timers.size, 2);
   assert.ok(f.calls[0][1].startsWith("x-safari-https://"));
-  f.tick();
-  assert.equal(f.modal.open, true);
+  f.tick(250);
+  assert.ok(f.calls[1][1].startsWith("com-apple-mobilesafari-tab://"));
+  assert.equal(f.banner.hidden, true);
+  f.tick(500);
+  assert.equal(f.banner.hidden, false);
   await f.button.emit("click", human);
   assert.deepEqual(f.copied, [destination]);
   assert.equal(f.button.textContent, "Link copiado!");
-  f.modal.close();
+  await f.close.emit("click");
+  assert.equal(f.banner.hidden, true);
   assert.equal(f.manual.value, "");
-  assert.equal(f.timers.size, 0);
 });
-test("leaving the page cancels the late iOS popup; blocked clipboard offers manual selection", async () => {
+test("leaving cancels timers; scheme errors and denied clipboard retain a manual fallback", async () => {
   let f = fixture("iPhone Instagram");
   f.controller.open(destination, human);
   f.doc.visibilityState = "hidden";
   f.doc.listeners.visibilitychange();
-  f.tick();
-  assert.equal(f.modal.open, false);
+  f.tick(500);
+  assert.equal(f.banner.hidden, true);
   assert.equal(f.timers.size, 0);
+  assert.equal(f.calls.length, 1);
   f = fixture("iPhone Instagram");
   f.controller.open(destination, human);
   f.win.listeners.pagehide();
-  f.tick();
-  assert.equal(f.modal.open, false);
+  f.tick(500);
+  assert.equal(f.banner.hidden, true);
   f = fixture("iPhone Instagram", { clipboardFail: true, schemeFail: true });
   f.controller.open(destination, human);
-  f.tick();
-  assert.equal(f.modal.open, true);
+  assert.equal(f.calls.length, 2);
+  f.tick(500);
+  assert.equal(f.banner.hidden, false);
   await f.button.emit("click", human);
   assert.equal(f.manual.value, destination);
   assert.equal(f.manual.selected, true);

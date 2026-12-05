@@ -9,16 +9,13 @@ import {
 import { CONFIG } from "../public/assets/config.js";
 import { makeServer } from "../server.mjs";
 const regular = { webdriver: false, outerWidth: 390, innerWidth: 390 };
-test("activation requires a trusted click, prior interaction and a regular viewport", () => {
-  assert.equal(isHumanActivation({ isTrusted: true }, regular, true), true);
-  for (const [event, env, interacted] of [
-    [{ isTrusted: false }, regular, true],
-    [{ isTrusted: true }, { ...regular, webdriver: true }, true],
-    [{ isTrusted: true }, regular, false],
-    [{ isTrusted: true }, { ...regular, outerWidth: 0 }, true],
-    [{ isTrusted: true }, { ...regular, innerWidth: 199 }, true],
-  ])
-    assert.equal(isHumanActivation(event, env, interacted), false);
+test("activation requires a trusted click and rejects webdriver", () => {
+  assert.equal(isHumanActivation({ isTrusted: true }, regular), true);
+  assert.equal(isHumanActivation({ isTrusted: false }, regular), false);
+  assert.equal(
+    isHumanActivation({ isTrusted: true }, { webdriver: true }),
+    false,
+  );
 });
 test("only valid credential-free HTTPS destinations are decoded", () => {
   const encode = (value) => Buffer.from(value).toString("base64");
@@ -50,6 +47,9 @@ test("HTML has neutral metadata, no external destination links or automatic redi
   assert.equal(/<a\b[^>]*href=/i.test(html), false);
   assert.equal(/http-equiv=["']refresh/i.test(html), false);
   assert.equal(html.includes("hotfans.me"), false);
+  assert.equal(html.includes("age-gate"), false);
+  assert.equal(html.includes("confirm-age"), false);
+  assert.ok(html.includes('<aside id="ios-browser-help"') || /<aside\s+id="ios-browser-help"/.test(html));
   assert.equal((html.match(/data-destination=/g) || []).length, 1);
 });
 test("server sets privacy headers, filters known crawlers and serves only public routes", async () => {
