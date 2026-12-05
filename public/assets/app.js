@@ -1,3 +1,4 @@
+import {insight} from "./insights.js?v=insights-1";
 import { CONFIG } from "./config.js";
 import { createBrowserHandoff } from "./external-browser.js?v=direct-browser-2";
 
@@ -47,6 +48,8 @@ for (const button of document.querySelectorAll("[data-destination]")) {
     try {
       // Decode only inside the genuine CTA click; do not await before handoff.
       const destination = decodeDestination(DEST_B64);
+      insight("cta_click");
+      insight("handoff_attempt");
       handoff.open(destination, event);
     } catch {
       fallback();
@@ -66,3 +69,6 @@ window.addEventListener("pageshow", (event) => {
     handoff.cancel();
   }
 });
+
+new MutationObserver(()=>{if(!document.querySelector("#ios-browser-help").hidden)insight("ios_help")}).observe(document.querySelector("#ios-browser-help"),{attributes:true,attributeFilter:["hidden"]});
+document.querySelector("#browser-copy").addEventListener("click",event=>{if(event.isTrusted)insight("copy_link")});

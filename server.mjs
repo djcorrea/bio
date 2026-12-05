@@ -1,4 +1,5 @@
 // Servidor opcional, sem dependências. Em hospedagem estática, publique public/.
+import { createInsights } from "./server/insights.mjs";
 import { createServer } from "node:http";
 import { stat } from "node:fs/promises";
 import { createReadStream } from "node:fs";
@@ -13,7 +14,7 @@ export const securityHeaders = {
   "X-Frame-Options": "DENY",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
   "Content-Security-Policy":
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'",
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'",
 };
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -31,10 +32,14 @@ export function makeServer({
     process.env.SITE_DIR || "public",
   ),
   botFilter = process.env.BOT_FILTER !== "false",
+  insightsOptions,
 } = {}) {
-  return createServer(async (request, response) => {
+  const insights = createInsights(insightsOptions);
+  const server = createServer(async (request, response) => {
     for (const [name, value] of Object.entries(securityHeaders))
       response.setHeader(name, value);
+    const apiPath=new URL(request.url,"http://localhost").pathname;
+    if(await insights.handle(request,response,apiPath))return;
     if (!["GET", "HEAD"].includes(request.method)) {
       response.writeHead(405, { Allow: "GET, HEAD" });
       return response.end();
@@ -73,13 +78,15 @@ export function makeServer({
       }
       // Allowlist de rotas: não expõe código do servidor, README, testes ou dotfiles.
       const relative =
-        path === "/"
+        path === "/admin" || path === "/admin/"
+          ? "admin/index.html"
+          : path === "/"
           ? "index.html"
           : path === "/rotina/"
             ? "rotina/index.html"
             : path.slice(1);
       if (
-        !["index.html", "rotina/index.html", "robots.txt"].includes(relative) &&
+        !["index.html", "admin/index.html", "rotina/index.html", "robots.txt"].includes(relative) &&
         !/^assets\/[a-zA-Z0-9_.-]+\.(?:css|js|jpg|svg|png|webp)$/.test(relative)
       )
         throw new Error("Not found");
@@ -108,6 +115,8 @@ export function makeServer({
       response.end(request.method === "HEAD" ? "" : "Página não encontrada.");
     }
   });
+  server.on("close",()=>insights.close());
+  return server;
 }
 if (
   process.argv[1] &&
