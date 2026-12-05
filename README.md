@@ -2,7 +2,7 @@
 
 Repositório: `https://github.com/djcorrea/bio`, branch `main`. O projeto está na raiz. Para hospedar, configure a raiz do serviço como `/`, use `npm start` em Node ou publique os arquivos gerados em `dist/` em hospedagem estática.
 
-Página independente para substituir o link da bio. HTML, CSS, JavaScript e um servidor Node opcional, sem dependências. A foto entregue é a primeira foto anexada, mantida sem alterações; o avatar usa enquadramento CSS. Nada foi alterado no site HOTFANS.
+Página independente para substituir o link da bio. HTML, CSS, JavaScript e um servidor Node opcional, sem dependências. A foto atual é a imagem enviada em roupa malva, otimizada em WebP para carregamento leve; o avatar usa enquadramento CSS. Nada foi alterado no site HOTFANS.
 
 ## Rodar
 
@@ -27,7 +27,7 @@ npm run encode -- https://seu-destino.example
 
 Copie o resultado para `destinations.main`. **Não coloque senhas, tokens de autenticação ou outras informações secretas no arquivo público.** Base64 pode ser decodificado por qualquer pessoa que baixar o JavaScript. É ofuscação simples, não criptografia ou um controle de acesso.
 
-Troque a foto local em `public/assets/melissa.jpg`. Para o enquadramento, edite `object-position` das classes `.portrait` e `.avatar` em `styles.css`. Se alterar o nome da criadora, atualize também o texto inicial/metadados de `index.html`, a página `rotina/index.html` e o cartão OpenGraph. O HTML inicial já mostra os textos essenciais antes do JavaScript carregar.
+Troque a foto local em `public/assets/melissa-malva.webp`. Para o enquadramento, edite `object-position` das classes `.portrait` e `.avatar` em `styles.css`. Se alterar o nome da criadora, atualize também o texto inicial/metadados de `index.html`, a página `rotina/index.html` e o cartão OpenGraph. O HTML inicial já mostra os textos essenciais antes do JavaScript carregar.
 
 ## Hospedar em outro domínio
 

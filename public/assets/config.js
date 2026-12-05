@@ -8,7 +8,7 @@ export const CONFIG = Object.freeze({
   headline: "ESPAÇO",
   headlineAccent: "PRIVADO",
   bio: "As fotos e vídeos que nunca vão aparecer no meu perfil aberto",
-  photo: "/assets/melissa.jpg",
+  photo: "/assets/melissa-malva.webp",
   primaryLabel: "Acessar minha galeria",
   destinations: Object.freeze({
     main: "aHR0cHM6Ly9ob3RmYW5zLm1lL21lbGlzc2FtZWxsbz91dG1fc291cmNlPWluc3RhZ3JhbSZ1dG1fY2FtcGFpZ249YmlvX21lbGlzc2E=",

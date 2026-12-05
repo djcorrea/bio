@@ -23,6 +23,7 @@ const mime = {
   ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
 };
 export function makeServer({
   root = resolve(
@@ -79,7 +80,7 @@ export function makeServer({
             : path.slice(1);
       if (
         !["index.html", "rotina/index.html", "robots.txt"].includes(relative) &&
-        !/^assets\/[a-zA-Z0-9_.-]+\.(?:css|js|jpg|svg|png)$/.test(relative)
+        !/^assets\/[a-zA-Z0-9_.-]+\.(?:css|js|jpg|svg|png|webp)$/.test(relative)
       )
         throw new Error("Not found");
       const file = resolve(root, relative),

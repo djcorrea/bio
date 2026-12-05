@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #101310;
-  --panel: #171c17;
-  --ink: #f4f3e9;
-  --muted: #adb5a7;
-  --accent: #d7efab;
-  --line: #e6f2d319;
+  --bg: #170f18;
+  --panel: #211621;
+  --ink: #fff4fb;
+  --muted: #c0adbf;
+  --accent: #efbddb;
+  --line: #f0cde719;
   font-family: Arial, Helvetica, sans-serif;
   font-synthesis: none;
 }
@@ -16,7 +16,7 @@ body {
   margin: 0;
   min-width: 240px;
   background:
-    radial-gradient(ellipse at 50% 10%, #27322266, transparent 55%), var(--bg);
+    radial-gradient(ellipse at 50% 10%, #48253e66, transparent 55%), var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -60,7 +60,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #b5c0af;
+  color: #cbb1c7;
 }
 .brand-mark {
   font:
@@ -87,9 +87,9 @@ img {
   min-height: 570px;
   overflow: hidden;
   border-radius: 26px;
-  background: #373b2e;
+  background: #412c3d;
   box-shadow: 0 15px 80px #0003;
-  border: 1px solid #fbffe614;
+  border: 1px solid #fff1fc14;
 }
 .portrait {
   position: absolute;
@@ -107,13 +107,13 @@ img {
   background:
     linear-gradient(
       180deg,
-      #0c130a40 0%,
+      #1d0c1b40 0%,
       transparent 28%,
-      #0d150c15 40%,
-      #101810b8 68%,
-      #101710f5 91%
+      #220d1e15 40%,
+      #1c101bb8 68%,
+      #1b0f1af5 91%
     ),
-    linear-gradient(90deg, #10171022, transparent 50%);
+    linear-gradient(90deg, #1b0f1a22, transparent 50%);
 }
 .profile-badge {
   position: absolute;
@@ -127,7 +127,7 @@ img {
   max-width: 252px;
   border: 1px solid #fff4;
   border-radius: 50px;
-  background: #111a174f;
+  background: #2613214f;
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   box-shadow: 0 4px 14px #0001;
@@ -138,7 +138,7 @@ img {
   border-radius: 50%;
   object-fit: cover;
   object-position: 51% 15%;
-  border: 1px solid #f9ffdb8c;
+  border: 1px solid #ffe2f28c;
 }
 .profile-badge strong {
   font-size: 13px;
@@ -151,7 +151,7 @@ img {
   letter-spacing: 0.19em;
   display: block;
   margin-top: 5px;
-  color: #e2e7db;
+  color: #efdaeb;
 }
 .profile-badge > svg {
   width: 19px;
@@ -169,7 +169,7 @@ img {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #f6f8e5;
+  color: #fff1fa;
   text-shadow: 0 1px 9px #000;
 }
 .tiny-spark {
@@ -211,7 +211,7 @@ h1 em {
 .intro {
   font-size: 12px;
   line-height: 1.65;
-  color: #e2e6d7;
+  color: #eddce9;
   max-width: 260px;
   margin: 17px 0 0;
 }
@@ -226,23 +226,23 @@ h1 em {
   gap: 12px;
   min-height: 77px;
   border-radius: 18px;
-  background: linear-gradient(115deg, #e5f6c8, #c5e990);
-  color: #1a2b14;
+  background: linear-gradient(115deg, #f7d8ec, #dea4cb);
+  color: #37182e;
   padding: 16px;
   text-align: left;
-  box-shadow: 0 4px 30px #c4e79318;
+  box-shadow: 0 4px 30px #e7a5ce18;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
 .main-button:hover {
-  box-shadow: 0 6px 40px #c4e79330;
+  box-shadow: 0 6px 40px #e7a5ce30;
 }
 .main-button:active {
   transform: scale(0.985);
 }
 .main-button-icon {
-  border: 1px solid #36542d2b;
+  border: 1px solid #72405f2b;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -263,7 +263,7 @@ h1 em {
   display: block;
   font-size: 9px;
   margin-top: 5px;
-  color: #41513a;
+  color: #70445f;
 }
 .main-button .arrow {
   width: 20px;
@@ -280,7 +280,7 @@ h1 em {
   min-height: 69px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: linear-gradient(130deg, #eef7df0b, #eef7df03);
+  background: linear-gradient(130deg, #fbe4f60b, #fbe4f603);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,19 +288,19 @@ h1 em {
   padding: 14px 8px;
   position: relative;
   font-size: 11px;
-  color: #dce4d2;
+  color: #e8d1e2;
   transition: background 0.18s ease;
 }
 .secondary-button:not(:disabled):hover {
-  background: #eef7df12;
+  background: #fbe4f612;
 }
 .secondary-button svg {
   width: 18px;
   height: 18px;
-  color: #b7cc9f;
+  color: #d9b1ce;
 }
 .secondary-button:disabled {
-  color: #b4bcac;
+  color: #c4aabd;
 }
 .secondary-button:disabled svg {
   opacity: 0.7;
@@ -313,7 +313,7 @@ h1 em {
   bottom: 9px;
   font-size: 6px;
   letter-spacing: 0.15em;
-  color: #8a9681;
+  color: #a5899c;
 }
 .footer {
   text-align: center;
@@ -323,14 +323,14 @@ h1 em {
   font:
     italic 15px Georgia,
     serif;
-  color: #b8c4ab;
+  color: #cbb2c2;
 }
 .footer > div {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  color: #788471;
+  color: #92778b;
   font-size: 8px;
   margin-top: 20px;
 }
@@ -338,12 +338,12 @@ h1 em {
   display: block;
   width: 22px;
   height: 1px;
-  background: #7788675e;
+  background: #bd8ead5e;
 }
 .footer button {
   background: none;
   border: 0;
-  color: #8c9983;
+  color: #b592ab;
   padding: 6px 0;
   font-size: 8px;
 }
@@ -362,13 +362,13 @@ dialog {
   margin: auto;
   padding: 26px;
   border-radius: 24px;
-  background: linear-gradient(145deg, #253020, #151b14);
+  background: linear-gradient(145deg, #3c2336, #21131f);
   color: var(--ink);
-  border: 1px solid #d3e6bc36;
+  border: 1px solid #eac0db36;
   box-shadow: 0 30px 100px #0008;
 }
 dialog::backdrop {
-  background: #070b08bf;
+  background: #130813bf;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -384,8 +384,8 @@ dialog::backdrop {
   min-width: 45px;
   height: 45px;
   border-radius: 14px;
-  border: 1px solid #d2ebaf4a;
-  background: #d2ebaf0d;
+  border: 1px solid #ecc1df4a;
+  background: #ecc1df0d;
   color: var(--accent);
   font-size: 14px;
   font-weight: 600;
@@ -399,7 +399,7 @@ dialog::backdrop {
   height: 32px;
   border-radius: 50%;
   font-size: 23px;
-  color: #afbd9f;
+  color: #c8adc0;
 }
 dialog h2 {
   font:
@@ -411,7 +411,7 @@ dialog h2 {
 dialog p:not(.eyebrow) {
   font-size: 13px;
   line-height: 1.75;
-  color: #c0cbb7;
+  color: #d8bfce;
   margin: 12px 0 22px;
 }
 .confirm-button {
@@ -425,7 +425,7 @@ dialog p:not(.eyebrow) {
   background: var(--accent);
   padding: 16px 17px;
   line-height: 1.5;
-  color: #24311b;
+  color: #391c31;
   font-size: 12px;
   font-weight: 600;
   min-height: 49px;
@@ -554,7 +554,7 @@ dialog p:not(.eyebrow) {
 }
 .header-profile div > span {
   font-size: 7px;
-  color: #9dab92;
+  color: #b99aaf;
   letter-spacing: 0.17em;
   margin-top: 6px;
 }
@@ -568,8 +568,8 @@ dialog p:not(.eyebrow) {
   flex: none;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid #c9ddad70;
-  background: #35412c;
+  border: 1px solid #e4b1d070;
+  background: #4a2d41;
 }
 .avatar-frame .avatar {
   width: 100%;
@@ -578,10 +578,10 @@ dialog p:not(.eyebrow) {
   border-radius: 0;
   object-position: 50% 0;
   transform: scale(3);
-  transform-origin: 56% 0;
+  transform-origin: 28% 58%;
 }
 .brand-bar > .brand-spark {
-  color: #bfd7a2;
+  color: #e7b5d5;
 }
 .brand-bar > .brand-spark {
   font-size: 23px;
@@ -626,9 +626,9 @@ dialog p:not(.eyebrow) {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 9px;
-  border: 1px solid #d3e6bc55;
+  border: 1px solid #e6b9d655;
   border-radius: 15px;
-  background: #172016f2;
+  background: #2b1727f2;
   color: var(--ink);
   box-shadow: 0 8px 35px #0005;
   backdrop-filter: blur(12px);
@@ -644,7 +644,7 @@ dialog p:not(.eyebrow) {
   min-height: 38px;
   border-radius: 9px;
   background: var(--accent);
-  color: #24311b;
+  color: #391c31;
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
@@ -657,7 +657,7 @@ dialog p:not(.eyebrow) {
   height: 27px;
   background: transparent;
   font-size: 22px;
-  color: #bdcbb2;
+  color: #d8b7ce;
 }
 .ios-banner-arrow {
   position: absolute;

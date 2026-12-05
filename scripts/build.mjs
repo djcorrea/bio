@@ -24,8 +24,8 @@ if (origin) {
     await writeFile(
       path,
       html.replace(
-        'content="/assets/og-card.png"',
-        `content="${origin}/assets/og-card.png"`,
+        'content="/assets/og-card-malva.png"',
+        `content="${origin}/assets/og-card-malva.png"`,
       ),
     );
   }
