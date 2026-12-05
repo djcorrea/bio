@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101310" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Melissa Mello. Página pessoal, novidades e canais oficiais."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Melissa Mello · Página pessoal" />
+    <meta
+      property="og:description"
+      content="Um espaço para novidades, histórias e conexões."
+    />
+    <!-- No build com --origin, o caminho abaixo vira uma URL absoluta do novo domínio. -->
+    <meta property="og:image" content="/assets/og-card.png" />
+    <meta name="twitter:card" content="summary" />
+    <title>Melissa Mello · Meu cantinho</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/melissa.jpg" as="image" />
+    <link rel="stylesheet" href="/assets/styles.css?v=external-browser-1" />
+    <script type="module" src="/assets/app.js?v=external-browser-1"></script>
+  </head>
+  <body>
+    <main class="bio-page">
+      <header class="brand-bar">
+        <div class="profile-badge header-profile">
+          <span class="avatar-frame"
+            ><img
+              data-profile-photo
+              src="/assets/melissa.jpg"
+              width="56"
+              height="56"
+              alt=""
+              class="avatar"
+          /></span>
+          <div>
+            <strong data-text="name">Melissa Mello</strong
+            ><span>PÁGINA PESSOAL</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="m8 12 3 3 5-6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+              stroke="currentColor"
+              stroke-width="1.3"
+            />
+          </svg>
+        </div>
+        <span class="brand-spark" aria-hidden="true">✳</span>
+      </header>
+      <section class="portrait-card" aria-labelledby="headline">
+        <img
+          class="portrait"
+          data-profile-photo
+          src="/assets/melissa.jpg"
+          alt="Melissa sorrindo em um momento do dia a dia"
+          width="1024"
+          height="1280"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="portrait-shade" aria-hidden="true"></div>
+
+        <div class="portrait-label">
+          <span class="tiny-spark" aria-hidden="true">✦</span> COISAS SIMPLES.
+          BONS MOMENTOS.
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow" data-text="eyebrow">
+            Um espaço só meu, feito para compartilhar.
+          </p>
+          <h1 id="headline">
+            <span data-text="headline">Um pouquinho</span
+            ><em data-text="headlineAccent">mais de mim.</em>
+          </h1>
+          <p class="intro" data-text="bio">
+            Entre, fique à vontade e descubra o meu cantinho além das redes.
+          </p>
+        </div>
+      </section>
+      <section class="link-section" aria-label="Meus canais">
+        <button class="main-button" type="button" data-destination="main">
+          <span class="main-button-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3.5 14.8 9l6 1-4.3 4.3.9 6-5.4-2.8-5.4 2.8.9-6L3.2 10l6-1L12 3.5Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              /></svg></span
+          ><span
+            ><strong data-text="primaryLabel">Conhecer meu espaço</strong
+            ><small>Uma experiência para maiores de 18 anos</small></span
+          ><svg
+            class="arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14m-6-6 6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </section>
+      <footer class="footer">
+        <div>
+          <span class="footer-line" aria-hidden="true"></span
+          ><button id="privacy-button" type="button">Privacidade</button
+          ><span>© Melissa Mello</span>
+        </div>
+      </footer>
+      <noscript
+        ><p class="noscript-note">
+          Ative o JavaScript para usar os botões e a confirmação de idade.
+          Nenhum redirecionamento acontece automaticamente.
+        </p></noscript
+      >
+    </main>
+    <dialog
+      id="age-gate"
+      aria-labelledby="gate-title"
+      aria-describedby="gate-description"
+    >
+      <div class="dialog-top">
+        <span class="dialog-symbol" aria-hidden="true">18+</span
+        ><button
+          class="close-button"
+          type="button"
+          data-close-dialog
+          aria-label="Fechar confirmação"
+        >
+          ×
+        </button>
+      </div>
+      <p class="eyebrow">ANTES DE CONTINUAR</p>
+      <h2 id="gate-title">Só mais um instante.</h2>
+      <p id="gate-description">
+        O próximo espaço oferece entretenimento para adultos. Continue apenas se
+        você tiver 18 anos ou mais e desejar acessar essa experiência.
+      </p>
+      <button id="confirm-age" class="confirm-button" type="button">
+        Confirmo que tenho 18 anos ou mais e desejo prosseguir
+        <span aria-hidden="true">→</span></button
+      ><button class="cancel-button" type="button" data-close-dialog>
+        Agora não, voltar
+      </button>
+    </dialog>
+    <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+      <div class="dialog-top">
+        <span class="dialog-symbol" aria-hidden="true">m.</span
+        ><button
+          class="close-button"
+          type="button"
+          data-close-dialog
+          aria-label="Fechar privacidade"
+        >
+          ×
+        </button>
+      </div>
+      <h2 id="privacy-title">Sua visita, com privacidade.</h2>
+      <p>
+        Esta página não utiliza pixels de publicidade, cookies de análise ou
+        fontes de terceiros. As interações usadas para liberar os botões ficam
+        só na memória desta página e não são enviadas ao servidor.
+      </p>
+      <p>
+        Ao abrir outro site, passam a valer as condições e a política de
+        privacidade dele. O endereço desta página não é enviado como referência.
+        O provedor de hospedagem pode registrar dados técnicos de conexão nos
+        próprios logs.
+      </p>
+      <button class="confirm-button" type="button" data-close-dialog>
+        Entendi
+      </button>
+    </dialog>
+    <!-- Only shown if an iOS in-app browser remains visible after 400 ms. -->
+    <dialog
+      id="ios-browser-help"
+      class="ios-browser-help"
+      aria-labelledby="browser-help-title"
+      aria-describedby="browser-help-description"
+    >
+      <svg
+        class="ios-browser-arrow"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 87C18 44 61 76 83 16M58 19l26-5 6 27"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <div class="dialog-top">
+        <span class="dialog-symbol" aria-hidden="true"
+          ><svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M6 18 18 6M6 6h12v12"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg></span
+        ><button
+          class="close-button"
+          type="button"
+          data-close-dialog
+          aria-label="Fechar instruções do navegador"
+        >
+          ×
+        </button>
+      </div>
+      <h2 id="browser-help-title">Continue no navegador.</h2>
+      <p id="browser-help-description">
+        Toque nos 3 pontinhos (•••) acima e selecione “Abrir no navegador” para
+        continuar.
+      </p>
+      <button id="browser-copy" class="confirm-button" type="button">
+        Copiar link
+      </button>
+      <p
+        id="browser-copy-status"
+        class="ios-copy-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <input
+        id="browser-link-manual"
+        class="ios-manual-link"
+        type="text"
+        readonly
+        hidden
+        aria-label="Link para copiar manualmente"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <button class="cancel-button" type="button" data-close-dialog>
+        Voltar
+      </button>
+    </dialog>
+  </body>
+</html>
