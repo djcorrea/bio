@@ -5,12 +5,11 @@
  */
 export const CONFIG = Object.freeze({
   name: "Melissa Mello",
-  eyebrow: "Um espaço só meu, feito para compartilhar.",
-  headline: "Um pouquinho",
-  headlineAccent: "mais de mim.",
-  bio: "Entre, fique à vontade e descubra o meu cantinho além das redes.",
+  headline: "ESPAÇO",
+  headlineAccent: "PRIVADO",
+  bio: "As fotos e vídeos que nunca vão aparecer no meu perfil aberto",
   photo: "/assets/melissa.jpg",
-  primaryLabel: "Conhecer meu espaço",
+  primaryLabel: "Acessar minha galeria",
   destinations: Object.freeze({
     main: "aHR0cHM6Ly9ob3RmYW5zLm1lL21lbGlzc2FtZWxsbz91dG1fc291cmNlPWluc3RhZ3JhbSZ1dG1fY2FtcGFpZ249YmlvX21lbGlzc2E=",
   }),

@@ -634,3 +634,12 @@ dialog p:not(.eyebrow) {
   color: var(--ink);
   font-size: 12px;
 }
+
+/* Main landing copy centered over the portrait. */
+.bio-page:not(.routine-page) .hero-copy {
+  text-align: center;
+}
+.bio-page:not(.routine-page) .intro {
+  max-width: 300px;
+  margin-inline: auto;
+}
