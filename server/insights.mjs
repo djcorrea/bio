@@ -1,3 +1,4 @@
+import {analyticsPeriod} from '../public/assets/analytics-periods.js';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
@@ -33,14 +34,14 @@ export function createInsights({file=process.env.BIO_DB_PATH||'./data/insights.s
    if(path==='/api/bio/logout'&&req.method==='POST'){json(res,200,{ok:true},{'Set-Cookie':'bio_admin=; HttpOnly; SameSite=Strict; Path=/api/bio; Max-Age=0'});return true}
    if(path==='/api/bio/stats'&&req.method==='GET'){
     if(!authenticated(req)){json(res,401,{error:'Entre para visualizar.'});return true}
-    const url=new URL(req.url,'http://localhost');const days=[1,7,30].includes(Number(url.searchParams.get('days')))?Number(url.searchParams.get('days')):7;
-    const since=Date.now()-days*86400000;
-    const summary=db.prepare(`SELECT COUNT(*) visits,COALESCE(AVG(active_seconds),0) averageSeconds,SUM(CASE WHEN last_at>? THEN 1 ELSE 0 END) active FROM visits WHERE started>=?`).get(Date.now()-90000,since);
-    const stages=db.prepare(`SELECT e.event,COUNT(*) total FROM events e JOIN visits v ON v.id=e.visit WHERE v.started>=? GROUP BY e.event`).all(since);
-    const daily=db.prepare(`SELECT date(started/1000,'unixepoch','-3 hours') day,COUNT(*) visits FROM visits WHERE started>=? GROUP BY day ORDER BY day`).all(since);
-    const recent=db.prepare(`SELECT substr(id,1,8) id,started,last_at lastAt,device,browser,last_event lastEvent,scroll,active_seconds activeSeconds FROM visits WHERE started>=? ORDER BY last_at DESC LIMIT 100`).all(since);
-    const devices=db.prepare('SELECT device,COUNT(*) total FROM visits WHERE started>=? GROUP BY device').all(since);
-    json(res,200,{summary,stages,daily,recent,devices,days,retentionDays:90});return true;
+    const url=new URL(req.url,'http://localhost');const days=analyticsPeriod(Number(url.searchParams.get('days')??7));
+    const now=Date.now(),until=now+1,since=now-days*86400000;
+    const summary=db.prepare(`SELECT COUNT(*) visits,COALESCE(AVG(active_seconds),0) averageSeconds,SUM(CASE WHEN last_at>? THEN 1 ELSE 0 END) active FROM visits WHERE started>=? AND started<?`).get(now-90000,since,until);
+    const stages=db.prepare(`SELECT e.event,COUNT(*) total FROM events e JOIN visits v ON v.id=e.visit WHERE v.started>=? AND v.started<? AND e.at<? GROUP BY e.event`).all(since,until,until);
+    const daily=db.prepare(`SELECT date(started/1000,'unixepoch','-3 hours') day,COUNT(*) visits FROM visits WHERE started>=? AND started<? GROUP BY day ORDER BY day`).all(since,until);
+    const recent=db.prepare(`SELECT substr(id,1,8) id,started,last_at lastAt,device,browser,last_event lastEvent,scroll,active_seconds activeSeconds FROM visits WHERE started>=? AND started<? ORDER BY last_at DESC LIMIT 100`).all(since,until);
+    const devices=db.prepare('SELECT device,COUNT(*) total FROM visits WHERE started>=? AND started<? GROUP BY device').all(since,until);
+    json(res,200,{summary,stages,daily,recent,devices,days,since,until,retentionDays:90});return true;
    }
    if(path==='/api/bio/event'&&req.method==='POST'){
     if(limited('event:'+ip,300,60000)){json(res,429,{error:'Aguarde.'});return true}

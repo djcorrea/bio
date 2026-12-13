@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {DatabaseSync} from 'node:sqlite';
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -29,4 +30,29 @@ test('private dashboard auth, same-origin writes, visit deduplication and persis
  await close();await start();assert.equal((await (await fetch(base+'/api/bio/stats',{headers:{Cookie:cookie}})).json()).summary.visits,1);
  const logout=await post('logout',{});assert.ok(logout.headers.get('set-cookie').includes('Max-Age=0'));
  }finally{await close();rmSync(directory,{recursive:true,force:true})}
+});
+
+test('rolling periods filter all dashboard metrics and exclude future visits',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'bio-periods-')),file=join(directory,'stats.sqlite');
+ const server=makeServer({insightsOptions:{file,password:passwordHash('fixture-password'),secret:'fixture-secret-32-characters-long'}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port;
+ try{
+ const login=await fetch(base+'/api/bio/login',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({password:'fixture-password'})});
+ assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+ const db=new DatabaseSync(file),now=Date.now();
+ for(const minutes of [5,15,25,45,120,210,300,2880,-5]){
+  const id=randomUUID(),at=now-minutes*60000;
+  db.prepare('INSERT INTO visits(id,started,last_at,device,browser,last_event) VALUES(?,?,?,?,?,?)').run(id,at,at,'mobile','safari','page_view');
+  db.prepare('INSERT INTO events(visit,event,at) VALUES(?,?,?)').run(id,'page_view',at);
+ }
+ db.close();
+ for(const [days,total] of [[10/1440,1],[20/1440,2],[30/1440,3],[3/24,5],[4/24,6],[1,7],[7,8],[30,8],[123,8]]){
+  const response=await fetch(base+'/api/bio/stats?days='+days,{headers:{Cookie:cookie}});assert.equal(response.status,200);
+  const stats=await response.json();assert.equal(stats.days,days===123?7:days);
+  assert.equal(stats.summary.visits,total);assert.equal(stats.stages.find(s=>s.event==='page_view').total,total);
+  assert.equal(stats.daily.reduce((n,d)=>n+d.visits,0),total);assert.equal(stats.devices.reduce((n,d)=>n+d.total,0),total);
+  assert.equal(stats.recent.length,total);assert.ok(stats.recent.every(v=>v.started>=stats.since&&v.started<stats.until));
+ }
+ }finally{await new Promise(r=>server.close(r));rmSync(directory,{recursive:true,force:true})}
 });
