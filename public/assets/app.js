@@ -1,5 +1,5 @@
 import {insight} from "./insights.js?v=insights-1";
-import { CONFIG } from "./config.js";
+import { CONFIG } from "./config.js?v=gallery-label-2";
 import { createBrowserHandoff } from "./external-browser.js?v=direct-browser-2";
 
 import {
