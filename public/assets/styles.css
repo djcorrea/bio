@@ -686,3 +686,8 @@ dialog p:not(.eyebrow) {
   color: var(--ink);
   font-size: 11px;
 }
+
+.link-section{display:grid;gap:12px;}
+.telegram-button{min-height:66px;background:linear-gradient(115deg,#312331cc,#211821dd);border:1px solid #dcb0ce55;color:#f4deed;box-shadow:inset 0 1px #ffffff0b,0 8px 24px #0002;}
+.telegram-button:hover{border-color:#eac5df99;box-shadow:0 6px 30px #d9a3c31a;}
+.telegram-button:disabled{opacity:.55;cursor:default;}

@@ -3,7 +3,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {scryptSync,randomBytes,createHmac,timingSafeEqual,createHash} from 'node:crypto';
-const events=new Set(['page_view','engaged','scroll_25','scroll_50','scroll_75','scroll_100','cta_click','handoff_attempt','ios_help','copy_link','leave']);
+const events=new Set(['page_view','engaged','scroll_25','scroll_50','scroll_75','scroll_100','cta_click','telegram_click','handoff_attempt','ios_help','copy_link','leave']);
 export function passwordHash(password,salt=randomBytes(16).toString('hex')){return salt+':'+scryptSync(password,salt,32).toString('hex')}
 export function createInsights({file=process.env.BIO_DB_PATH||'./data/insights.sqlite',password=process.env.ADMIN_PASSWORD_HASH||'',secret=process.env.ADMIN_SESSION_SECRET||randomBytes(32).toString('hex')}={}){
  mkdirSync(dirname(file),{recursive:true});const db=new DatabaseSync(file);db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;

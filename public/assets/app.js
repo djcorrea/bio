@@ -1,6 +1,6 @@
-import {insight} from "./insights.js?v=insights-1";
+import {insight} from "./insights.js?v=bio-two-links-1";
 import {destinationWithSource} from "./traffic-source.js?v=origins-1";
-import { CONFIG } from "./config.js?v=gallery-label-2";
+import { CONFIG } from "./config.js?v=bio-two-links-1";
 import { createBrowserHandoff } from "./external-browser.js?v=direct-browser-2";
 
 import {
@@ -10,7 +10,7 @@ import {
 } from "./security.js?v=direct-browser-2";
 
 // Base64 only; the destination is decoded inside the validated click below.
-const DEST_B64 = CONFIG.destinations.main;
+const DESTINATIONS_B64 = CONFIG.destinations;
 
 const privacy = document.querySelector("#privacy-dialog");
 const handoff = createBrowserHandoff({
@@ -44,11 +44,19 @@ for (const button of document.querySelectorAll("[data-destination]")) {
     button.querySelector(".button-note")?.removeAttribute("hidden");
     continue;
   }
+  button.disabled = false;
   button.addEventListener("click", (event) => {
     if (!valid(event)) return fallback();
     try {
       // Decode only inside the genuine CTA click; do not await before handoff.
-      const destination = destinationWithSource(decodeDestination(DEST_B64), {search:location.search, referrer:document.referrer, origin:location.origin, userAgent:navigator.userAgent});
+      const decoded = decodeDestination(DESTINATIONS_B64[key]);
+      if (key === "telegram") {
+        insight("telegram_click");
+        handoff.cancel();
+        window.location.assign(decoded);
+        return;
+      }
+      const destination = destinationWithSource(decoded, {search:location.search, referrer:document.referrer, origin:location.origin, userAgent:navigator.userAgent});
       insight("cta_click");
       insight("handoff_attempt");
       handoff.open(destination, event);

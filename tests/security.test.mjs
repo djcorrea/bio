@@ -35,7 +35,9 @@ test("only valid credential-free HTTPS destinations are decoded", () => {
   assert.equal(localFallback("https://other.example"), "/rotina/");
   assert.equal(localFallback("/rotina/"), "/rotina/");
   assert.ok(CONFIG.destinations.main);
-  assert.deepEqual(Object.keys(CONFIG.destinations), ["main"]);
+  assert.ok(CONFIG.destinations.telegram);
+  assert.equal(new URL(decodeDestination(CONFIG.destinations.telegram)).hostname, "t.me");
+  assert.deepEqual(Object.keys(CONFIG.destinations).sort(), ["main", "telegram"]);
 });
 test("HTML has neutral metadata, no external destination links or automatic redirect", async () => {
   const html = await readFile(
@@ -50,7 +52,7 @@ test("HTML has neutral metadata, no external destination links or automatic redi
   assert.equal(html.includes("age-gate"), false);
   assert.equal(html.includes("confirm-age"), false);
   assert.ok(html.includes('<aside id="ios-browser-help"') || /<aside\s+id="ios-browser-help"/.test(html));
-  assert.equal((html.match(/data-destination=/g) || []).length, 1);
+  assert.equal((html.match(/data-destination=/g) || []).length, 2);
 });
 test("server sets privacy headers, filters known crawlers and serves only public routes", async () => {
   const server = makeServer();

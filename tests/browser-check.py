@@ -15,7 +15,7 @@ with sync_playwright() as p:
   page.goto(BASE,wait_until='networkidle');assert page.locator('#age-gate,#confirm-age').count()==0
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert page.locator('.portrait').evaluate('el=>el.complete&&el.naturalWidth>0')
-  assert page.locator('[data-destination]').count()==1
+  assert page.locator('[data-destination]').count()==2
   page.screenshot(path=str(OUT/f'page-{width}.png'),full_page=True)
   page.locator('#privacy-button').click();assert page.locator('#privacy-dialog').evaluate('el=>el.open');page.keyboard.press('Escape')
   destination=[]

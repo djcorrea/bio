@@ -9,8 +9,10 @@ export const CONFIG = Object.freeze({
   headlineAccent: "PRIVADO",
   bio: "As fotos e vídeos que nunca vão aparecer no meu perfil aberto",
   photo: "/assets/melissa-malva.webp",
-  primaryLabel: "Acessar minha galeria",
+  primaryLabel: "✨ Meu Canto Exclusivo",
+  telegramLabel: "🔒 Meu Telegram Oficial",
   destinations: Object.freeze({
+    telegram: "aHR0cHM6Ly90Lm1lL21lbGlzc2FtZWxsb2JvdA==",
     main: "aHR0cHM6Ly9ob3RmYW5zLm1lL21lbGlzc2FtZWxsbz91dG1fc291cmNlPWluc3RhZ3JhbSZ1dG1fY2FtcGFpZ249YmlvX21lbGlzc2E=",
   }),
   fallbackPath: "/rotina/",

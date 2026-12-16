@@ -26,6 +26,8 @@ test('private dashboard auth, same-origin writes, visit deduplication and persis
  assert.equal((await post('event',{...input,event:'cta_click',seconds:15,scroll:75})).status,200);
  assert.equal((await post('event',{...input,event:'<script>'})).status,400);
  const stats=await (await fetch(base+'/api/bio/stats',{headers:{Cookie:cookie}})).json();assert.equal(stats.summary.visits,1);assert.equal(stats.stages.find(e=>e.event==='page_view').total,1);assert.equal(stats.recent[0].scroll,75);assert.equal(stats.recent[0].activeSeconds,15);assert.equal(stats.recent[0].lastEvent,'cta_click');assert.equal('ip' in stats.recent[0],false);
+ assert.equal((await post('event',{...input,event:'telegram_click',seconds:16,scroll:75})).status,200);
+ const links=await (await fetch(base+'/api/bio/stats',{headers:{Cookie:cookie}})).json();assert.equal(links.stages.find(e=>e.event==='cta_click').total,1);assert.equal(links.stages.find(e=>e.event==='telegram_click').total,1);
  assert.equal((await fetch(base+'/api/bio/stats',{headers:{Cookie:cookie+'tampered'}})).status,401);
  await close();await start();assert.equal((await (await fetch(base+'/api/bio/stats',{headers:{Cookie:cookie}})).json()).summary.visits,1);
  const logout=await post('logout',{});assert.ok(logout.headers.get('set-cookie').includes('Max-Age=0'));
