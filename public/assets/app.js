@@ -1,4 +1,5 @@
 import {insight} from "./insights.js?v=insights-1";
+import {destinationWithSource} from "./traffic-source.js?v=origins-1";
 import { CONFIG } from "./config.js?v=gallery-label-2";
 import { createBrowserHandoff } from "./external-browser.js?v=direct-browser-2";
 
@@ -47,7 +48,7 @@ for (const button of document.querySelectorAll("[data-destination]")) {
     if (!valid(event)) return fallback();
     try {
       // Decode only inside the genuine CTA click; do not await before handoff.
-      const destination = decodeDestination(DEST_B64);
+      const destination = destinationWithSource(decodeDestination(DEST_B64), {search:location.search, referrer:document.referrer, origin:location.origin, userAgent:navigator.userAgent});
       insight("cta_click");
       insight("handoff_attempt");
       handoff.open(destination, event);
