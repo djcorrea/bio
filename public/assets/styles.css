@@ -691,3 +691,12 @@ dialog p:not(.eyebrow) {
 .telegram-button{min-height:66px;background:linear-gradient(115deg,#087ab5,#08649e);border:1px solid #74ceff88;color:#fff;box-shadow:inset 0 1px #ffffff30,0 8px 24px #087ab530;}
 .telegram-button:hover{border-color:#8ddaffbf;box-shadow:0 6px 30px #087ab550;}
 .telegram-button:disabled{opacity:.55;cursor:default;}
+
+/* Keep both access buttons in the first mobile viewport, including browser bars. */
+@media(max-width:699px){
+  .bio-page:not(.routine-page) .portrait-card{
+    min-height:0;
+    height:clamp(220px,calc(100vh - 280px),480px);
+    height:clamp(220px,calc(100svh - 280px),480px);
+  }
+}
