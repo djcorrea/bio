@@ -50,7 +50,7 @@ export function createInsights({file=process.env.BIO_DB_PATH||'./data/insights.s
     const now=Date.now(),seconds=Number.isFinite(x.seconds)?Math.max(0,Math.min(86400,Math.round(x.seconds))):0;
     const scroll=Number.isFinite(x.scroll)?Math.max(0,Math.min(100,Math.round(x.scroll))):0;
     const device=['mobile','desktop'].includes(x.device)?x.device:'outro',browser=['instagram','facebook','tiktok','browser'].includes(x.browser)?x.browser:'browser';
-    if(!db.prepare('SELECT 1 FROM visits WHERE id=?').get(x.visit)&&x.event!=='page_view'){json(res,202,{ok:true});return true}
+    if(!db.prepare('SELECT 1 FROM visits WHERE id=?').get(x.visit)&&!['page_view','cta_click','telegram_click'].includes(x.event)){json(res,202,{ok:true});return true}
     db.prepare(`INSERT INTO visits(id,started,last_at,device,browser,last_event,scroll,active_seconds) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET last_at=excluded.last_at,last_event=excluded.last_event,scroll=MAX(visits.scroll,excluded.scroll),active_seconds=MAX(visits.active_seconds,excluded.active_seconds)`).run(x.visit,now,now,device,browser,x.event,scroll,seconds);
     db.prepare('INSERT OR IGNORE INTO events(visit,event,at) VALUES(?,?,?)').run(x.visit,x.event,now);
     if(now-cleanup>3600000){db.prepare('DELETE FROM events WHERE at<?').run(now-90*86400000);db.prepare('DELETE FROM visits WHERE started<?').run(now-90*86400000);cleanup=now}

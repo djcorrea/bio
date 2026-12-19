@@ -58,3 +58,23 @@ test('rolling periods filter all dashboard metrics and exclude future visits',as
  }
  }finally{await new Promise(r=>server.close(r));rmSync(directory,{recursive:true,force:true})}
 });
+
+test('Telegram clicks survive reordered page-view delivery, deduplicate and respect periods',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'bio-telegram-clicks-')),file=join(directory,'stats.sqlite');
+ const server=makeServer({insightsOptions:{file,password:passwordHash('fixture-password'),secret:'fixture-secret-32-characters-long'}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ const post=(path,body)=>fetch(base+'/api/bio/'+path,{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ try{
+  const login=await post('login',{password:'fixture-password'});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+  const telegram=randomUUID(),input={visit:telegram,event:'telegram_click',device:'mobile',browser:'instagram',seconds:1,scroll:0};
+  assert.equal((await post('event',input)).status,200);assert.equal((await post('event',input)).status,200);
+  assert.equal((await post('event',{...input,event:'page_view'})).status,200);
+  const gallery={...input,visit:randomUUID(),event:'page_view'};await post('event',gallery);await post('event',{...gallery,event:'cta_click'});
+  await post('event',{...input,visit:randomUUID(),event:'engaged'});
+  const stats=async days=>(await (await fetch(base+'/api/bio/stats?days='+days,{headers:{Cookie:cookie}})).json());
+  let data=await stats(7);assert.equal(data.summary.visits,2);assert.equal(data.stages.find(row=>row.event==='telegram_click').total,1);assert.equal(data.stages.find(row=>row.event==='cta_click').total,1);assert.equal(data.stages.find(row=>row.event==='page_view').total,2);
+  const db=new DatabaseSync(file);const old=Date.now()-2*3600000;db.prepare('UPDATE visits SET started=?,last_at=? WHERE id=?').run(old,old,telegram);db.prepare('UPDATE events SET at=? WHERE visit=?').run(old,telegram);db.close();
+  data=await stats(10/1440);assert.equal(data.summary.visits,1);assert.equal(data.stages.find(row=>row.event==='telegram_click')?.total||0,0);
+  data=await stats(1);assert.equal(data.stages.find(row=>row.event==='telegram_click').total,1);
+ }finally{await new Promise(r=>server.close(r));rmSync(directory,{recursive:true,force:true})}
+});
