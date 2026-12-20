@@ -1,6 +1,6 @@
 import {insight} from "./insights.js?v=bio-two-links-1";
 import {destinationWithSource} from "./traffic-source.js?v=origins-1";
-import { CONFIG } from "./config.js?v=telegram-metrics-2";
+import { CONFIG } from "./config.js?v=telegram-destination-3";
 import { createBrowserHandoff } from "./external-browser.js?v=direct-browser-2";
 
 import {
